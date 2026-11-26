@@ -20,7 +20,8 @@ export function SharedRecipeCard({
     <Pressable
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
       onPress={() => router.push(`/recipe?id=${recipe.id}`)}
-      accessibilityRole="button"
+      // No "button" role: on the web that makes a <button>, and the Save
+      // button inside the card can't be nested in one.
       accessibilityHint="Opens the full recipe"
     >
       <RecipeImage imageUrl={recipe.imageUrl} style={{ aspectRatio: 16 / 9, marginBottom: 12 }} />

@@ -55,7 +55,8 @@ export default function HomeScreen() {
       key={r.id}
       style={({ pressed }) => [styles.recipeCard, pressed && { opacity: 0.7 }]}
       onPress={() => router.push(`/recipe?id=${r.id}`)}
-      accessibilityRole="button"
+      // No "button" role: on the web that makes a <button>, and the Save/Edit/
+      // Delete buttons inside the card can't be nested in one.
       accessibilityHint="Opens the full recipe"
     >
       <RecipeImage imageUrl={r.imageUrl} style={{ aspectRatio: 16 / 9, marginBottom: 12 }} />
