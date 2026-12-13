@@ -111,9 +111,15 @@ The phone app looks for the server on the same computer as the Expo dev server. 
 ```
 app/          Screens (expo-router) and the recipe/plan stores
 components/   Shared UI (recipe cards, avatar, menu, pagination, …)
-lib/          API client, sign-in, image picking, quick plans
+lib/          API client, sign-in, image picking, quick plans, theme
 server/       Node server, admin dashboard and website hosting
 ```
+
+## Changing the colors
+
+Every color in the app is defined once, in [lib/theme.json](lib/theme.json). Screens and components read them through `lib/theme.ts` (`colors.bg`, `colors.primary`, …), and `app.config.ts` reads the same file for the splash screen and Android icon background. Edit that one file to re-color the app, then run `npm run build:web` to update the website. Don't write color values anywhere else.
+
+The colors are named by role, not by shade: `bg` is the page, `surface` is cards and inputs, `primary` is main buttons, `accent` is links and highlights, and so on. The comment at the top of `lib/theme.ts` explains each one.
 
 ## Security note
 

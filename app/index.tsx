@@ -1,19 +1,12 @@
 import { useRouter } from "expo-router";
-import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
-import { Alert } from "../lib/alert";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { RecipeDetails } from "../components/recipe-details";
-import { RecipeImage } from "../components/recipe-image";
+import { Button } from "../components/button";
+import { CardGrid } from "../components/card-grid";
+import { RecipeCard } from "../components/recipe-card";
 import { SaveButton } from "../components/save-button";
+import { Alert } from "../lib/alert";
+import { colors, MAX_CONTENT_WIDTH } from "../lib/theme";
 import { usePlans } from "./plan-store";
 import { describeRecipeError, Recipe, useRecipes } from "./recipe-store";
 
@@ -51,18 +44,10 @@ export default function HomeScreen() {
 
   // Tapping a card opens the recipe on its own page.
   const renderCard = (r: Recipe) => (
-    <Pressable
-      key={r.id}
-      style={({ pressed }) => [styles.recipeCard, pressed && { opacity: 0.7 }]}
-      onPress={() => router.push(`/recipe?id=${r.id}`)}
-      // No "button" role: on the web that makes a <button>, and the Save/Edit/
-      // Delete buttons inside the card can't be nested in one.
-      accessibilityHint="Opens the full recipe"
-    >
-      <RecipeImage imageUrl={r.imageUrl} style={{ aspectRatio: 16 / 9, marginBottom: 12 }} />
-      <View style={styles.recipeCardHeader}>
-        <Text style={styles.recipeCardTitle}>{r.name}</Text>
-        <View style={styles.cardActions}>
+    <RecipeCard
+      recipe={r}
+      actions={
+        <>
           <SaveButton
             recipeId={r.id}
             saved={r.isSaved}
@@ -70,31 +55,69 @@ export default function HomeScreen() {
           />
           {r.canEdit && (
             <>
-              <TouchableOpacity
+              <Button
+                size="sm"
+                variant="ghost"
                 onPress={() => router.push(`/new-recipe?id=${r.id}`)}
               >
-                <Text style={styles.editText}>Edit</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => confirmDelete(r.id, r.name)}>
-                <Text style={styles.deleteText}>Delete</Text>
-              </TouchableOpacity>
+                Edit
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                textStyle={{ color: colors.danger }}
+                onPress={() => confirmDelete(r.id, r.name)}
+              >
+                Delete
+              </Button>
             </>
           )}
-        </View>
-      </View>
-      <Text style={r.isPublic ? styles.publishedBadge : styles.privateBadge}>
-        {r.isPublic ? "Published to Discover" : "Private"}
-      </Text>
-
-      <RecipeDetails recipe={r} />
-      <Text style={styles.openHint}>View full recipe ›</Text>
-    </Pressable>
+        </>
+      }
+    />
   );
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.homeContainer}>
-        <Text style={styles.homeHeader}>Recipes</Text>
+      <View style={styles.page}>
+        <View style={styles.headerRow}>
+          <View>
+            <Text style={styles.homeHeader}>Recipes</Text>
+            {!loading && recipes.length > 0 && (
+              <Text style={styles.subHeader}>
+                {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
+                {plans.length > 0 ? `  ·  ${plans.length} saved ${plans.length === 1 ? "plan" : "plans"}` : ""}
+              </Text>
+            )}
+          </View>
+        </View>
+
+        {/* The three main actions, side by side. Saved recipes count too —
+            a plan can mix them with your own. */}
+        <View style={styles.actionRow}>
+          <Button style={styles.actionButton} onPress={() => router.push("/new-recipe")}>
+            + Add Recipe
+          </Button>
+          {planRecipes.length >= 2 && (
+            <Button
+              variant="secondary"
+              style={styles.actionButton}
+              onPress={() => router.push("/compile")}
+            >
+              Compile
+            </Button>
+          )}
+          {plans.length > 0 && (
+            <Button
+              variant="outline"
+              tone="page"
+              style={styles.actionButton}
+              onPress={() => router.push("/plans")}
+            >
+              Saved Plans
+            </Button>
+          )}
+        </View>
 
         {error && (
           <View style={styles.errorBanner}>
@@ -106,18 +129,16 @@ export default function HomeScreen() {
         )}
 
         {loading ? (
-          <ActivityIndicator style={{ marginTop: 40 }} color="#D97B4F" />
+          <ActivityIndicator style={{ marginTop: 40 }} color={colors.onBg} />
         ) : recipes.length === 0 ? (
           <View style={styles.emptyWrap}>
             <Text style={styles.emptyText}>
-              No recipes yet. Tap the button below to add your first one.
+              No recipes yet. Tap “Add Recipe” to add your first one.
             </Text>
             {error && (
-              <TouchableOpacity onPress={refresh} disabled={refreshing}>
-                <Text style={styles.retryText}>
-                  {refreshing ? "Retrying..." : "Retry"}
-                </Text>
-              </TouchableOpacity>
+              <Button variant="ghost" onPress={refresh} disabled={refreshing} style={{ marginTop: 8 }}>
+                {refreshing ? "Retrying..." : "Retry"}
+              </Button>
             )}
           </View>
         ) : (
@@ -128,39 +149,17 @@ export default function HomeScreen() {
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={refresh}
-                tintColor="#D97B4F"
+                tintColor={colors.onBg}
               />
             }
           >
-            <Text style={styles.listHeading}>My Recipes</Text>
-            {recipes.map(renderCard)}
+            <CardGrid
+              items={recipes}
+              keyOf={(r) => r.id}
+              hasImage={(r) => !!r.imageUrl}
+              renderItem={renderCard}
+            />
           </ScrollView>
-        )}
-
-        <TouchableOpacity
-          style={styles.addRecipeButton}
-          onPress={() => router.push("/new-recipe")}
-        >
-          <Text style={styles.addRecipeButtonText}>+ Add Recipe</Text>
-        </TouchableOpacity>
-
-        {/* Saved recipes count too — a plan can mix them with your own. */}
-        {planRecipes.length >= 2 && (
-          <TouchableOpacity
-            style={styles.compileButton}
-            onPress={() => router.push("/compile")}
-          >
-            <Text style={styles.compileButtonText}>Compile Recipes</Text>
-          </TouchableOpacity>
-        )}
-
-        {plans.length > 0 && (
-          <TouchableOpacity
-            style={styles.compileButton}
-            onPress={() => router.push("/plans")}
-          >
-            <Text style={styles.compileButtonText}>View Saved Plans</Text>
-          </TouchableOpacity>
         )}
       </View>
     </SafeAreaView>
@@ -170,138 +169,61 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
-  homeContainer: {
+  page: {
     flex: 1,
-    alignItems: "center",
-    paddingHorizontal: 24,
-    paddingTop: 40,
+    width: "100%",
+    maxWidth: MAX_CONTENT_WIDTH,
+    alignSelf: "center",
+    paddingHorizontal: 16,
+    paddingTop: 12,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+    justifyContent: "space-between",
+    marginBottom: 10,
   },
   homeHeader: {
-    fontSize: 30,
+    fontSize: 24,
     fontWeight: "700",
-    color: "#2B2118",
-    marginBottom: 24,
+    color: colors.onBg,
+  },
+  subHeader: {
+    fontSize: 12,
+    color: colors.onBgMuted,
+    marginTop: 2,
+  },
+  actionRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    marginBottom: 8,
+  },
+  actionButton: {
+    flexGrow: 1,
+    flexBasis: 140,
   },
   emptyWrap: {
     flex: 1,
     alignItems: "center",
   },
-  retryText: {
-    fontSize: 15,
-    color: "#D97B4F",
-    fontWeight: "700",
-    marginTop: 16,
-  },
   errorBanner: {
-    backgroundColor: "#F6E3DE",
+    backgroundColor: colors.dangerSurface,
     borderRadius: 10,
-    padding: 12,
-    marginBottom: 16,
+    padding: 10,
+    marginBottom: 8,
     width: "100%",
   },
   errorText: {
     fontSize: 13,
-    color: "#B04A3B",
-  },
-  listHeading: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: "#8A7A68",
-    textTransform: "uppercase",
-    marginTop: 8,
-    marginBottom: 8,
-  },
-  publishedBadge: {
-    fontSize: 12,
-    color: "#5E8A4F",
-    fontWeight: "600",
-    marginTop: -4,
-    marginBottom: 4,
-  },
-  privateBadge: {
-    fontSize: 12,
-    color: "#8A7A68",
-    fontWeight: "600",
-    marginTop: -4,
-    marginBottom: 4,
+    color: colors.danger,
   },
   emptyText: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
     marginTop: 40,
-  },
-  recipeCard: {
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#E0D5C7",
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    width: "100%",
-  },
-  recipeCardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 8,
-  },
-  recipeCardTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#2B2118",
-  },
-  cardActions: {
-    flexDirection: "row",
-    gap: 16,
-  },
-  openHint: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#D97B4F",
-    marginTop: 4,
-  },
-  editText: {
-    fontSize: 13,
-    color: "#8A5A2E",
-    fontWeight: "600",
-  },
-  deleteText: {
-    fontSize: 13,
-    color: "#B04A3B",
-    fontWeight: "600",
-  },
-  addRecipeButton: {
-    backgroundColor: "#D97B4F",
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    borderRadius: 12,
-    alignItems: "center",
-    width: "100%",
-    marginTop: 12,
-    marginBottom: 20,
-  },
-  addRecipeButtonText: {
-    color: "#fff",
-    fontSize: 17,
-    fontWeight: "700",
-  },
-  compileButton: {
-    backgroundColor: "transparent",
-    borderWidth: 1.5,
-    borderColor: "#D97B4F",
-    paddingVertical: 14,
-    paddingHorizontal: 32,
-    borderRadius: 12,
-    alignItems: "center",
-    width: "100%",
-    marginBottom: 20,
-  },
-  compileButtonText: {
-    color: "#D97B4F",
-    fontSize: 16,
-    fontWeight: "700",
   },
 });

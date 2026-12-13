@@ -5,7 +5,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,6 +13,8 @@ import { Alert } from "../lib/alert";
 import { useAuth } from "../lib/auth";
 import { pickImage } from "../lib/pick-image";
 import { describeRecipeError, useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 const AVATAR_SIZE = 512; // pixels; plenty for a profile picture, small to upload
 
@@ -82,7 +83,7 @@ export default function AccountScreen() {
             <Avatar username={user.username} avatarUrl={user.avatarUrl} size={120} />
             {busy === "photo" && (
               <View style={styles.avatarBusy}>
-                <ActivityIndicator color="#FFFFFF" />
+                <ActivityIndicator color={colors.onAccent} />
               </View>
             )}
           </View>
@@ -90,7 +91,7 @@ export default function AccountScreen() {
           {user.role === "admin" && <Text style={styles.roleBadge}>Admin</Text>}
 
           <View style={styles.photoButtons}>
-            <TouchableOpacity
+            <Tap
               style={styles.photoButton}
               onPress={() => changePhoto("library")}
               disabled={busy !== null}
@@ -98,21 +99,21 @@ export default function AccountScreen() {
               <Text style={styles.photoButtonText}>
                 {user.avatarUrl ? "Change Photo" : "Add Photo"}
               </Text>
-            </TouchableOpacity>
+            </Tap>
             {Platform.OS !== "web" && (
-              <TouchableOpacity
+              <Tap
                 style={styles.photoButton}
                 onPress={() => changePhoto("camera")}
                 disabled={busy !== null}
               >
                 <Text style={styles.photoButtonText}>Take Photo</Text>
-              </TouchableOpacity>
+              </Tap>
             )}
           </View>
           {user.avatarUrl && (
-            <TouchableOpacity onPress={removePhoto} disabled={busy !== null} hitSlop={8}>
+            <Tap onPress={removePhoto} disabled={busy !== null} hitSlop={8}>
               <Text style={styles.removeText}>Remove photo</Text>
-            </TouchableOpacity>
+            </Tap>
           )}
         </View>
 
@@ -132,14 +133,14 @@ export default function AccountScreen() {
           <Stat value={savedRecipes.length} label="Saved" />
         </View>
 
-        <TouchableOpacity
+        <Tap
           style={styles.signOutButton}
           onPress={confirmSignOut}
           disabled={busy !== null}
           accessibilityRole="button"
         >
           <Text style={styles.signOutText}>{busy === "signout" ? "Signing out..." : "Sign Out"}</Text>
-        </TouchableOpacity>
+        </Tap>
       </ScrollView>
     </SafeAreaView>
   );
@@ -168,16 +169,19 @@ function Stat({ value, label }: { value: number; label: string }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
-    paddingHorizontal: 24,
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 32,
   },
   profile: {
     alignItems: "center",
-    marginBottom: 24,
+    marginBottom: 14,
   },
   avatarBusy: {
     position: "absolute",
@@ -186,22 +190,22 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     borderRadius: 60,
-    backgroundColor: "rgba(43, 33, 24, 0.45)",
+    backgroundColor: colors.overlay,
     alignItems: "center",
     justifyContent: "center",
   },
   username: {
     fontSize: 24,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.onBg,
     marginTop: 12,
   },
   roleBadge: {
     marginTop: 4,
     fontSize: 12,
     fontWeight: "700",
-    color: "#8A5A2E",
-    backgroundColor: "#F3E4D3",
+    color: colors.text,
+    backgroundColor: colors.secondary,
     paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: 8,
@@ -213,92 +217,94 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   photoButton: {
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#D97B4F",
+    borderColor: colors.accent,
     borderRadius: 10,
     paddingVertical: 9,
     paddingHorizontal: 16,
   },
   photoButtonText: {
-    color: "#D97B4F",
+    color: colors.accent,
     fontWeight: "700",
     fontSize: 15,
   },
   removeText: {
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     fontSize: 14,
     marginTop: 12,
   },
   sectionHeading: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
     marginBottom: 8,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
-    marginBottom: 24,
+    marginBottom: 14,
   },
   infoRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingVertical: 14,
+    paddingVertical: 10,
     gap: 16,
   },
   infoRowBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: "#EFE8DE",
+    borderBottomColor: colors.borderSoft,
   },
   infoLabel: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.muted,
   },
   infoValue: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#2B2118",
+    color: colors.ink,
     flexShrink: 1,
     textAlign: "right",
   },
   stats: {
     flexDirection: "row",
     gap: 10,
-    marginBottom: 32,
+    marginBottom: 18,
   },
   stat: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
-    paddingVertical: 14,
+    paddingVertical: 10,
     alignItems: "center",
   },
   statValue: {
     fontSize: 22,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.ink,
   },
   statLabel: {
     fontSize: 12,
-    color: "#8A7A68",
+    color: colors.muted,
     marginTop: 2,
   },
   signOutButton: {
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#B04A3B",
+    borderColor: colors.danger,
     borderRadius: 12,
-    paddingVertical: 14,
+    paddingVertical: 10,
     alignItems: "center",
   },
   signOutText: {
-    color: "#B04A3B",
+    color: colors.danger,
     fontWeight: "700",
     fontSize: 16,
   },

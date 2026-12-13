@@ -1,11 +1,13 @@
 import { Stack, useRouter } from "expo-router";
-import { ActivityIndicator, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Avatar } from "../components/avatar";
 import { BurgerMenuButton } from "../components/burger-menu";
 import { AuthProvider, useAuth } from "../lib/auth";
 import { PlanProvider } from "./plan-store";
 import { RecipeProvider } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 // Your profile picture in the top-right of the home screen; opens My Account.
 function AccountButton() {
@@ -13,14 +15,14 @@ function AccountButton() {
   const router = useRouter();
   if (!user) return null;
   return (
-    <TouchableOpacity
+    <Tap
       onPress={() => router.push("/account")}
       hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel="My account"
     >
       <Avatar username={user.username} avatarUrl={user.avatarUrl} size={32} />
-    </TouchableOpacity>
+    </Tap>
   );
 }
 
@@ -34,10 +36,10 @@ function AppStack() {
           flex: 1,
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#FAF7F2",
+          backgroundColor: colors.bg,
         }}
       >
-        <ActivityIndicator color="#D97B4F" />
+        <ActivityIndicator color={colors.onBg} />
       </View>
     );
   }
@@ -51,9 +53,9 @@ function AppStack() {
       <PlanProvider>
         <Stack
           screenOptions={{
-            headerStyle: { backgroundColor: "#FAF7F2" },
+            headerStyle: { backgroundColor: colors.bg },
             headerShadowVisible: false,
-            headerTintColor: "#2B2118",
+            headerTintColor: colors.onBg,
           }}
         >
           {/* Signed-out users can only reach the sign-in screen, and

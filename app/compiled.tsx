@@ -1,10 +1,9 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
-import {  ScrollView,
+import {  ScrollView,
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { Alert } from "../lib/alert";
@@ -12,6 +11,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Plan, PlanStep, PlanStepIngredient, usePlans } from "./plan-store";
 import { getRecipeColor } from "./recipe-colors";
 import { nextId, useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 // Converts a step's time unit into seconds so different-unit steps
 // (a "5 m" step and a "1 h" step) can be placed on one shared timeline.
@@ -328,9 +329,9 @@ export default function CompiledScreen() {
             {endTimeDisplay} {endTimeMeridiem}
           </Text>
           {endTimeDigits.length > 0 && (
-            <TouchableOpacity onPress={clearEndTime}>
+            <Tap onPress={clearEndTime}>
               <Text style={styles.clearText}>Clear</Text>
-            </TouchableOpacity>
+            </Tap>
           )}
         </View>
         {endTimeInvalid ? (
@@ -344,7 +345,7 @@ export default function CompiledScreen() {
         )}
 
         <View style={styles.meridiemRow}>
-          <TouchableOpacity
+          <Tap
             style={[
               styles.meridiemButton,
               endTimeMeridiem === "AM" && styles.meridiemButtonActive,
@@ -359,8 +360,8 @@ export default function CompiledScreen() {
             >
               AM
             </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </Tap>
+          <Tap
             style={[
               styles.meridiemButton,
               endTimeMeridiem === "PM" && styles.meridiemButtonActive,
@@ -375,32 +376,32 @@ export default function CompiledScreen() {
             >
               PM
             </Text>
-          </TouchableOpacity>
+          </Tap>
         </View>
 
         <View style={styles.keypad}>
           {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-            <TouchableOpacity
+            <Tap
               key={d}
               style={styles.keypadButton}
               onPress={() => addEndTimeDigit(d)}
             >
               <Text style={styles.keypadButtonText}>{d}</Text>
-            </TouchableOpacity>
+            </Tap>
           ))}
           <View style={styles.keypadButton} />
-          <TouchableOpacity
+          <Tap
             style={styles.keypadButton}
             onPress={() => addEndTimeDigit("0")}
           >
             <Text style={styles.keypadButtonText}>0</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </Tap>
+          <Tap
             style={styles.keypadButton}
             onPress={backspaceEndTimeDigit}
           >
             <Text style={styles.keypadButtonText}>⌫</Text>
-          </TouchableOpacity>
+          </Tap>
         </View>
 
         <Text style={styles.sectionTitle}>Combined Ingredients</Text>
@@ -461,7 +462,7 @@ export default function CompiledScreen() {
           })
         )}
 
-        <TouchableOpacity
+        <Tap
           style={[styles.saveButton, saving && styles.saveButtonDisabled]}
           onPress={handleSavePlan}
           disabled={saving || selectedRecipes.length === 0 || endTimeInvalid}
@@ -469,7 +470,7 @@ export default function CompiledScreen() {
           <Text style={styles.saveButtonText}>
             {saving ? "Saving..." : "Save Plan"}
           </Text>
-        </TouchableOpacity>
+        </Tap>
       </ScrollView>
     </SafeAreaView>
   );
@@ -478,32 +479,35 @@ export default function CompiledScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
-    padding: 20,
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    padding: 14,
     paddingBottom: 60,
   },
   label: {
     fontSize: 16,
     fontWeight: "600",
     marginBottom: 10,
-    color: "#4A3B2C",
+    color: colors.onBg,
   },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.ink,
     marginBottom: 8,
   },
   errorHint: {
     fontSize: 12,
-    color: "#B04A3B",
+    color: colors.onBg,
     marginBottom: 8,
     marginTop: -4,
   },
@@ -511,26 +515,26 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 10,
     marginBottom: 4,
   },
   endTimeDisplay: {
-    fontSize: 26,
+    fontSize: 22,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.ink,
     letterSpacing: 1,
   },
   endTimeDisplayInvalid: {
-    color: "#B04A3B",
+    color: colors.danger,
   },
   clearText: {
     fontSize: 13,
-    color: "#B04A3B",
+    color: colors.onBg,
     fontWeight: "600",
   },
   meridiemRow: {
@@ -542,72 +546,82 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 10,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
   },
   meridiemButtonActive: {
-    backgroundColor: "#D97B4F",
-    borderColor: "#D97B4F",
+    backgroundColor: colors.blossom,
+    borderColor: colors.blossom,
   },
   meridiemButtonText: {
     fontSize: 15,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.muted,
   },
   meridiemButtonTextActive: {
-    color: "#fff",
+    color: colors.ink,
   },
   keypad: {
     flexDirection: "row",
     flexWrap: "wrap",
-    marginBottom: 20,
+    marginBottom: 12,
+    width: "100%",
+    maxWidth: 360,
+    alignSelf: "center",
+    borderRadius: 10,
+    overflow: "hidden",
   },
   keypadButton: {
     width: "33.33%",
-    paddingVertical: 16,
+    paddingVertical: 8,
     alignItems: "center",
     justifyContent: "center",
+    backgroundColor: colors.surface,
     borderWidth: 0.5,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
   },
   keypadButtonText: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#2B2118",
+    color: colors.ink,
   },
   sectionTitle: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
     marginTop: 20,
     marginBottom: 10,
   },
   timelineHint: {
     fontSize: 12,
-    color: "#A89885",
+    color: colors.onBgMuted,
     marginBottom: 10,
     marginTop: -4,
   },
   emptyText: {
     fontSize: 14,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
   },
   detailLine: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.onBg,
     marginBottom: 6,
   },
   timelineRow: {
     flexDirection: "row",
     alignItems: "flex-start",
-    marginBottom: 14,
+    marginBottom: 10,
     borderLeftWidth: 4,
     paddingLeft: 10,
+    paddingRight: 10,
+    paddingVertical: 8,
+    backgroundColor: colors.surface,
+    borderRadius: 10,
   },
   timelineOffsetBadge: {
-    backgroundColor: "#D97B4F",
+    backgroundColor: colors.accent,
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -616,7 +630,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   timelineOffsetText: {
-    color: "#fff",
+    color: colors.onAccent,
     fontSize: 12,
     fontWeight: "700",
   },
@@ -627,15 +641,15 @@ const styles = StyleSheet.create({
   },
   timelineRecipeTag: {
     fontSize: 11,
-    color: "#8A5A2E",
+    color: colors.text,
     fontWeight: "700",
     textTransform: "uppercase",
   },
   appetizerBadge: {
     fontSize: 10,
     fontWeight: "700",
-    color: "#fff",
-    backgroundColor: "#5B8C5A",
+    color: colors.onAccent,
+    backgroundColor: colors.success,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -644,23 +658,23 @@ const styles = StyleSheet.create({
   },
   timelineText: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.ink,
     marginBottom: 2,
   },
   timelineDescription: {
     fontSize: 13,
-    color: "#8A7A68",
+    color: colors.muted,
   },
   timelineIngredients: {
     fontSize: 12,
-    color: "#8A5A2E",
+    color: colors.text,
     fontStyle: "italic",
     marginTop: 2,
   },
   saveButton: {
     marginTop: 24,
-    backgroundColor: "#D97B4F",
-    paddingVertical: 16,
+    backgroundColor: colors.primary,
+    paddingVertical: 11,
     borderRadius: 12,
     alignItems: "center",
   },
@@ -668,7 +682,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: "#fff",
+    color: colors.onPrimary,
     fontSize: 17,
     fontWeight: "700",
   },

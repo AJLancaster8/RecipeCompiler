@@ -10,7 +10,6 @@ import {
   Switch,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { Alert } from "../lib/alert";
@@ -19,6 +18,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { PickedImage, pickImage } from "../lib/pick-image";
 import { apiUrl } from "../lib/recipe-api";
 import { describeRecipeError, nextId, useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 // Recipe pictures are 4:3 and at most this wide (pixels).
 const RECIPE_IMAGE_WIDTH = 1200;
@@ -456,37 +457,37 @@ export default function RecipeFormScreen() {
             <>
               <Image source={{ uri: previewUri }} style={styles.imagePreview} />
               <View style={styles.imageButtons}>
-                <TouchableOpacity style={styles.imageButton} onPress={() => choosePicture("library")}>
+                <Tap style={styles.imageButton} onPress={() => choosePicture("library")}>
                   <Text style={styles.imageButtonText}>Change</Text>
-                </TouchableOpacity>
+                </Tap>
                 {Platform.OS !== "web" && (
-                  <TouchableOpacity style={styles.imageButton} onPress={() => choosePicture("camera")}>
+                  <Tap style={styles.imageButton} onPress={() => choosePicture("camera")}>
                     <Text style={styles.imageButtonText}>Take Photo</Text>
-                  </TouchableOpacity>
+                  </Tap>
                 )}
-                <TouchableOpacity
+                <Tap
                   style={[styles.imageButton, styles.imageRemoveButton]}
                   onPress={() => setImageChange(null)}
                 >
                   <Text style={styles.imageRemoveText}>Remove</Text>
-                </TouchableOpacity>
+                </Tap>
               </View>
             </>
           ) : (
             <View style={styles.imageButtons}>
-              <TouchableOpacity
+              <Tap
                 style={[styles.imageButton, styles.imageAddButton]}
                 onPress={() => choosePicture("library")}
               >
                 <Text style={styles.imageButtonText}>+ Add a Picture</Text>
-              </TouchableOpacity>
+              </Tap>
               {Platform.OS !== "web" && (
-                <TouchableOpacity
+                <Tap
                   style={[styles.imageButton, styles.imageAddButton]}
                   onPress={() => choosePicture("camera")}
                 >
                   <Text style={styles.imageButtonText}>Take Photo</Text>
-                </TouchableOpacity>
+                </Tap>
               )}
             </View>
           )}
@@ -513,14 +514,14 @@ export default function RecipeFormScreen() {
                   onFocus={handleInputFocus}
                   keyboardType="decimal-pad"
                 />
-                <TouchableOpacity
+                <Tap
                   style={styles.unitButton}
                   onPress={() => setUnitPickerIngredientId(item.id)}
                 >
                   <Text style={styles.unitButtonText}>{item.unit}</Text>
                   <Text style={styles.unitButtonCaret}>▾</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                </Tap>
+                <Tap
                   style={styles.removeButton}
                   onPress={() => removeIngredient(item.id)}
                   disabled={ingredients.length === 1}
@@ -533,14 +534,14 @@ export default function RecipeFormScreen() {
                   >
                     ✕
                   </Text>
-                </TouchableOpacity>
+                </Tap>
               </View>
             </View>
           ))}
           <Text style={styles.hint}>e.g. "Flour" — "2" — "cup"</Text>
-          <TouchableOpacity style={styles.addButton} onPress={addIngredient}>
+          <Tap style={styles.addButton} onPress={addIngredient}>
             <Text style={styles.addButtonText}>+ Add Ingredient</Text>
-          </TouchableOpacity>
+          </Tap>
         </View>
 
         {/* Ingredient unit picker dropdown, shared across all ingredient rows */}
@@ -550,14 +551,13 @@ export default function RecipeFormScreen() {
           animationType="fade"
           onRequestClose={() => setUnitPickerIngredientId(null)}
         >
-          <TouchableOpacity
+          <Tap
             style={styles.modalOverlay}
-            activeOpacity={1}
             onPress={() => setUnitPickerIngredientId(null)}
           >
             <ScrollView style={styles.unitPickerBoxScrollable} bounces={false}>
               {INGREDIENT_UNITS.map((u) => (
-                <TouchableOpacity
+                <Tap
                   key={u.value}
                   style={styles.unitOption}
                   onPress={() => {
@@ -567,10 +567,10 @@ export default function RecipeFormScreen() {
                   }}
                 >
                   <Text style={styles.unitOptionText}>{u.label}</Text>
-                </TouchableOpacity>
+                </Tap>
               ))}
             </ScrollView>
-          </TouchableOpacity>
+          </Tap>
         </Modal>
 
         {/* Steps */}
@@ -590,7 +590,7 @@ export default function RecipeFormScreen() {
                   onFocus={handleInputFocus}
                   multiline
                 />
-                <TouchableOpacity
+                <Tap
                   style={styles.removeButton}
                   onPress={() => removeStep(item.id)}
                   disabled={steps.length === 1}
@@ -603,7 +603,7 @@ export default function RecipeFormScreen() {
                   >
                     ✕
                   </Text>
-                </TouchableOpacity>
+                </Tap>
               </View>
 
               <TextInput
@@ -627,7 +627,7 @@ export default function RecipeFormScreen() {
                       .map((ing) => {
                         const selected = item.ingredientIds.includes(ing.id);
                         return (
-                          <TouchableOpacity
+                          <Tap
                             key={ing.id}
                             style={[
                               styles.chip,
@@ -645,7 +645,7 @@ export default function RecipeFormScreen() {
                             >
                               {ing.name.trim()}
                             </Text>
-                          </TouchableOpacity>
+                          </Tap>
                         );
                       })}
                   </View>
@@ -661,19 +661,19 @@ export default function RecipeFormScreen() {
                   onFocus={handleInputFocus}
                   keyboardType="decimal-pad"
                 />
-                <TouchableOpacity
+                <Tap
                   style={styles.unitButton}
                   onPress={() => setUnitPickerStepId(item.id)}
                 >
                   <Text style={styles.unitButtonText}>{item.timeUnit}</Text>
                   <Text style={styles.unitButtonCaret}>▾</Text>
-                </TouchableOpacity>
+                </Tap>
               </View>
             </View>
           ))}
-          <TouchableOpacity style={styles.addButton} onPress={addStep}>
+          <Tap style={styles.addButton} onPress={addStep}>
             <Text style={styles.addButtonText}>+ Add Step</Text>
-          </TouchableOpacity>
+          </Tap>
         </View>
 
         {/* Unit picker dropdown, shared across all step rows */}
@@ -683,14 +683,13 @@ export default function RecipeFormScreen() {
           animationType="fade"
           onRequestClose={() => setUnitPickerStepId(null)}
         >
-          <TouchableOpacity
+          <Tap
             style={styles.modalOverlay}
-            activeOpacity={1}
             onPress={() => setUnitPickerStepId(null)}
           >
             <View style={styles.unitPickerBox}>
               {TIME_UNITS.map((u) => (
-                <TouchableOpacity
+                <Tap
                   key={u.value}
                   style={styles.unitOption}
                   onPress={() => {
@@ -705,10 +704,10 @@ export default function RecipeFormScreen() {
                         ? "Minutes (m)"
                         : "Hours (h)"}
                   </Text>
-                </TouchableOpacity>
+                </Tap>
               ))}
             </View>
-          </TouchableOpacity>
+          </Tap>
         </Modal>
 
         {/* Publish to Discover */}
@@ -724,14 +723,14 @@ export default function RecipeFormScreen() {
           <Switch
             value={isPublic}
             onValueChange={setIsPublic}
-            trackColor={{ false: "#E0D5C7", true: "#D97B4F" }}
-            thumbColor="#FFFFFF"
-            ios_backgroundColor="#E0D5C7"
+            trackColor={{ false: colors.border, true: colors.accent }}
+            thumbColor={colors.surface}
+            ios_backgroundColor={colors.border}
             accessibilityLabel="Publish to Discover"
           />
         </View>
 
-        <TouchableOpacity
+        <Tap
           style={[styles.saveButton, saving && styles.saveButtonDisabled]}
           onPress={handleSave}
           disabled={saving}
@@ -739,7 +738,7 @@ export default function RecipeFormScreen() {
           <Text style={styles.saveButtonText}>
             {saving ? "Saving..." : isEditing ? "Save Changes" : "Save Recipe"}
           </Text>
-        </TouchableOpacity>
+        </Tap>
 
         {/* Extra buffer space so the keyboard never covers the last field or button */}
         <View style={styles.keyboardBuffer} />
@@ -753,7 +752,7 @@ const styles = StyleSheet.create({
     width: "100%",
     aspectRatio: 4 / 3,
     borderRadius: 12,
-    backgroundColor: "#E0D5C7",
+    backgroundColor: colors.border,
   },
   imageButtons: {
     flexDirection: "row",
@@ -761,86 +760,91 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   imageButton: {
+    backgroundColor: colors.surface,
     flex: 1,
     borderWidth: 1,
-    borderColor: "#D97B4F",
+    borderColor: colors.accent,
     borderRadius: 10,
     paddingVertical: 10,
     alignItems: "center",
   },
   imageAddButton: {
     borderStyle: "dashed",
-    paddingVertical: 18,
+    paddingVertical: 12,
     marginTop: 0,
   },
   imageButtonText: {
-    color: "#D97B4F",
+    color: colors.accent,
     fontWeight: "700",
     fontSize: 15,
   },
   imageRemoveButton: {
-    borderColor: "#B04A3B",
+    backgroundColor: colors.surface,
+    borderColor: colors.danger,
   },
   imageRemoveText: {
-    color: "#B04A3B",
+    color: colors.danger,
     fontWeight: "700",
     fontSize: 15,
   },
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
-    padding: 20,
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    padding: 14,
     paddingBottom: 60,
   },
   keyboardBuffer: {
     height: 200,
   },
   section: {
-    marginBottom: 28,
+    marginBottom: 16,
   },
   publishRow: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 20,
+    padding: 12,
+    marginBottom: 12,
   },
   publishTitle: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#4A3B2C",
+    color: colors.text,
   },
   publishHint: {
     fontSize: 13,
-    color: "#8A7A68",
+    color: colors.muted,
     marginTop: 2,
   },
   label: {
     fontSize: 16,
     fontWeight: "600",
     marginBottom: 10,
-    color: "#4A3B2C",
+    color: colors.onBg,
   },
   hint: {
     fontSize: 12,
-    color: "#A8988570",
+    color: colors.onBgMuted,
     marginBottom: 8,
     marginTop: -2,
   },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.ink,
   },
 
   ingredientBlock: {
@@ -882,7 +886,7 @@ const styles = StyleSheet.create({
   chipsLabel: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     marginLeft: 34,
     marginBottom: 6,
   },
@@ -894,8 +898,8 @@ const styles = StyleSheet.create({
   },
   chip: {
     borderWidth: 1,
-    borderColor: "#E0D5C7",
-    backgroundColor: "#FFFFFF",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -903,16 +907,16 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   chipSelected: {
-    backgroundColor: "#D97B4F",
-    borderColor: "#D97B4F",
+    backgroundColor: colors.blossom,
+    borderColor: colors.blossom,
   },
   chipText: {
     fontSize: 13,
-    color: "#4A3B2C",
+    color: colors.text,
     fontWeight: "500",
   },
   chipTextSelected: {
-    color: "#fff",
+    color: colors.ink,
   },
   timeRow: {
     flexDirection: "row",
@@ -926,9 +930,9 @@ const styles = StyleSheet.create({
   unitButton: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -937,55 +941,55 @@ const styles = StyleSheet.create({
   },
   unitButtonText: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.ink,
     fontWeight: "600",
   },
   unitButtonCaret: {
     fontSize: 12,
-    color: "#8A7A68",
+    color: colors.muted,
     marginLeft: 6,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(43, 33, 24, 0.35)",
+    backgroundColor: colors.overlay,
     justifyContent: "center",
     alignItems: "center",
   },
   unitPickerBox: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderRadius: 14,
     paddingVertical: 8,
     width: 220,
     overflow: "hidden",
   },
   unitPickerBoxScrollable: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderRadius: 14,
     maxHeight: 340,
     width: 240,
   },
   unitOption: {
-    paddingVertical: 14,
+    paddingVertical: 10,
     paddingHorizontal: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#F0E6D8",
+    borderBottomColor: colors.borderSoft,
   },
   unitOptionText: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.ink,
     fontWeight: "500",
   },
   stepNumberCircle: {
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: "#D97B4F",
+    backgroundColor: colors.blossom,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 8,
   },
   stepNumberText: {
-    color: "#fff",
+    color: colors.ink,
     fontSize: 13,
     fontWeight: "700",
   },
@@ -996,29 +1000,29 @@ const styles = StyleSheet.create({
   },
   removeButtonText: {
     fontSize: 18,
-    color: "#B04A3B",
+    color: colors.onBg,
     fontWeight: "600",
   },
   disabledText: {
-    color: "#D9CFC3",
+    color: colors.onBgMuted,
   },
   addButton: {
     marginTop: 4,
     alignSelf: "flex-start",
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: "#F0E6D8",
+    backgroundColor: colors.surfaceAlt,
     borderRadius: 8,
   },
   addButtonText: {
-    color: "#8A5A2E",
+    color: colors.text,
     fontWeight: "600",
     fontSize: 14,
   },
   saveButton: {
     marginTop: 10,
-    backgroundColor: "#D97B4F",
-    paddingVertical: 16,
+    backgroundColor: colors.primary,
+    paddingVertical: 11,
     borderRadius: 12,
     alignItems: "center",
   },
@@ -1026,7 +1030,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: "#fff",
+    color: colors.onPrimary,
     fontSize: 17,
     fontWeight: "700",
   },

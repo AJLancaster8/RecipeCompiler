@@ -6,13 +6,15 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SharedRecipeCard } from "../components/shared-recipe-card";
 import { savedApi } from "../lib/recipe-api";
 import { describeRecipeError, Recipe, useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors, MAX_CONTENT_WIDTH } from "../lib/theme";
+import { CardGrid } from "../components/card-grid";
 
 // Every recipe the signed-in user has saved (theirs or other people's
 // published ones), most recently saved first.
@@ -80,7 +82,7 @@ export default function SavedRecipesScreen() {
         )}
 
         {loading ? (
-          <ActivityIndicator style={{ marginTop: 40 }} color="#D97B4F" />
+          <ActivityIndicator style={{ marginTop: 40 }} color={colors.onBg} />
         ) : recipes.length === 0 ? (
           <View style={styles.emptyWrap}>
             <Text style={styles.emptyText}>
@@ -88,28 +90,33 @@ export default function SavedRecipesScreen() {
                 ? "Couldn't load your saved recipes."
                 : "You haven't saved any recipes yet. Tap “☆ Save” on a recipe in Discover or My Recipes to keep it here."}
             </Text>
-            <TouchableOpacity onPress={onRefresh} disabled={refreshing}>
+            <Tap onPress={onRefresh} disabled={refreshing}>
               <Text style={styles.retryText}>{refreshing ? "Refreshing..." : "Refresh"}</Text>
-            </TouchableOpacity>
+            </Tap>
           </View>
         ) : (
           <ScrollView
             style={{ width: "100%" }}
             contentContainerStyle={{ paddingBottom: 20 }}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#D97B4F" />
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.onBg} />
             }
           >
             <Text style={styles.intro}>
               {recipes.length} saved {recipes.length === 1 ? "recipe" : "recipes"}
             </Text>
-            {recipes.map((r) => (
-              <SharedRecipeCard
-                key={r.id}
-                recipe={r}
-                onSavedChange={(saved) => onSavedChange(r, saved)}
-              />
-            ))}
+            <CardGrid
+              items={recipes}
+              keyOf={(r) => r.id}
+              hasImage={(r) => !!r.imageUrl}
+              renderItem={(r) => (
+                <SharedRecipeCard
+                  recipe={r}
+                  tinted={false}
+                  onSavedChange={(saved) => onSavedChange(r, saved)}
+                />
+              )}
+            />
           </ScrollView>
         )}
       </View>
@@ -120,29 +127,33 @@ export default function SavedRecipesScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
     flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: 12,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    width: "100%",
+    maxWidth: MAX_CONTENT_WIDTH,
+    alignSelf: "center",
   },
   intro: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
-    marginBottom: 8,
+    letterSpacing: 0.5,
+    marginBottom: 4,
   },
   errorBanner: {
-    backgroundColor: "#F6E3DE",
+    backgroundColor: colors.dangerSurface,
     borderRadius: 10,
-    padding: 12,
-    marginBottom: 16,
+    padding: 10,
+    marginBottom: 10,
   },
   errorText: {
     fontSize: 13,
-    color: "#B04A3B",
+    color: colors.danger,
   },
   emptyWrap: {
     flex: 1,
@@ -150,13 +161,13 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
     marginTop: 40,
   },
   retryText: {
     fontSize: 15,
-    color: "#D97B4F",
+    color: colors.onBg,
     fontWeight: "700",
     marginTop: 16,
   },

@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { apiUrl } from "../lib/recipe-api";
+import { avatarPalette, colors } from "../lib/theme";
 
 // Background colours for accounts without a picture, picked by username so
 // each person keeps the same one.
-const COLORS = ["#D97B4F", "#7A9E7E", "#8A6FB0", "#C9A227", "#4F8FB8", "#B85C7A"];
+const COLORS = avatarPalette;
 
 function colorFor(name: string) {
   let hash = 0;
@@ -48,14 +49,14 @@ export function Avatar({
 
 const styles = StyleSheet.create({
   image: {
-    backgroundColor: "#E0D5C7",
+    backgroundColor: colors.border,
   },
   fallback: {
     alignItems: "center",
     justifyContent: "center",
   },
   initial: {
-    color: "#FFFFFF",
+    color: colors.onAccent,
     fontWeight: "700",
   },
 });

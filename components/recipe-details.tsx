@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Recipe } from "../app/recipe-store";
+import { colors } from "../lib/theme";
 
 // The ingredients and steps of a recipe, as shown inside a recipe card.
 // Shared by the home screen and Discover.
@@ -44,14 +45,14 @@ const styles = StyleSheet.create({
   sectionLabel: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.muted,
     textTransform: "uppercase",
     marginTop: 8,
     marginBottom: 4,
   },
   detailLine: {
     fontSize: 14,
-    color: "#4A3B2C",
+    color: colors.text,
     marginBottom: 2,
   },
   stepDetailBlock: {
@@ -59,13 +60,13 @@ const styles = StyleSheet.create({
   },
   stepDescription: {
     fontSize: 13,
-    color: "#8A7A68",
+    color: colors.muted,
     marginLeft: 16,
     marginTop: 2,
   },
   stepIngredientsUsed: {
     fontSize: 12,
-    color: "#8A5A2E",
+    color: colors.text,
     fontStyle: "italic",
     marginLeft: 16,
     marginTop: 2,

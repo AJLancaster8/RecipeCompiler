@@ -4,12 +4,13 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { Alert } from "../lib/alert";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Recipe, useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 export default function CompileScreen() {
   const router = useRouter();
@@ -72,7 +73,7 @@ export default function CompileScreen() {
           selected && styles.recipeOptionSelected,
         ]}
       >
-        <TouchableOpacity
+        <Tap
           style={styles.recipeMainRow}
           onPress={() => toggle(r.id)}
         >
@@ -90,10 +91,10 @@ export default function CompileScreen() {
               <Text style={styles.recipeAuthor}>by {r.authorName}</Text>
             )}
           </View>
-        </TouchableOpacity>
+        </Tap>
 
         {selected && (
-          <TouchableOpacity
+          <Tap
             style={styles.appetizerRow}
             onPress={() => toggleAppetizer(r.id)}
           >
@@ -110,7 +111,7 @@ export default function CompileScreen() {
             <Text style={styles.appetizerText}>
               Appetizer (finish ASAP)
             </Text>
-          </TouchableOpacity>
+          </Tap>
         )}
       </View>
     );
@@ -144,7 +145,7 @@ export default function CompileScreen() {
           )}
         </ScrollView>
 
-        <TouchableOpacity
+        <Tap
           style={[
             styles.compileButton,
             selectedIds.length < 2 && styles.compileButtonDisabled,
@@ -155,7 +156,7 @@ export default function CompileScreen() {
           <Text style={styles.compileButtonText}>
             Compile{selectedIds.length > 0 ? ` (${selectedIds.length})` : ""}
           </Text>
-        </TouchableOpacity>
+        </Tap>
       </View>
     </SafeAreaView>
   );
@@ -164,32 +165,35 @@ export default function CompileScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
     flex: 1,
     alignItems: "center",
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
     paddingTop: 16,
   },
   subheader: {
     fontSize: 14,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
-    marginBottom: 20,
+    marginBottom: 12,
   },
   emptyText: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
     marginTop: 40,
   },
   recipeOption: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
-    paddingVertical: 14,
+    paddingVertical: 10,
     paddingHorizontal: 16,
     marginBottom: 10,
   },
@@ -204,15 +208,15 @@ const styles = StyleSheet.create({
     marginLeft: 34,
   },
   recipeOptionSelected: {
-    borderColor: "#D97B4F",
-    backgroundColor: "#FBEFE6",
+    borderColor: colors.accent,
+    backgroundColor: colors.selected,
   },
   checkbox: {
     width: 22,
     height: 22,
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: "#D9CFC3",
+    borderColor: colors.borderStrong,
     marginRight: 12,
     alignItems: "center",
     justifyContent: "center",
@@ -222,63 +226,63 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 5,
     borderWidth: 1.5,
-    borderColor: "#D9CFC3",
+    borderColor: colors.borderStrong,
     marginRight: 10,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
   },
   checkboxChecked: {
-    backgroundColor: "#D97B4F",
-    borderColor: "#D97B4F",
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   checkmark: {
-    color: "#fff",
+    color: colors.onAccent,
     fontSize: 14,
     fontWeight: "700",
   },
   checkmarkSmall: {
-    color: "#fff",
+    color: colors.onAccent,
     fontSize: 11,
     fontWeight: "700",
   },
   recipeOptionText: {
     fontSize: 16,
-    color: "#2B2118",
+    color: colors.ink,
     fontWeight: "600",
   },
   recipeAuthor: {
     fontSize: 12,
-    color: "#8A7A68",
+    color: colors.muted,
     marginTop: 2,
   },
   sectionHeading: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
     marginTop: 8,
     marginBottom: 8,
   },
   appetizerText: {
     fontSize: 13,
-    color: "#8A5A2E",
+    color: colors.text,
     fontWeight: "600",
   },
   compileButton: {
-    backgroundColor: "#D97B4F",
-    paddingVertical: 16,
+    backgroundColor: colors.primary,
+    paddingVertical: 11,
     borderRadius: 12,
     alignItems: "center",
     width: "100%",
     marginTop: 12,
-    marginBottom: 20,
+    marginBottom: 12,
   },
   compileButtonDisabled: {
     opacity: 0.5,
   },
   compileButtonText: {
-    color: "#fff",
+    color: colors.onPrimary,
     fontSize: 17,
     fontWeight: "700",
   },

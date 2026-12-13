@@ -1,7 +1,9 @@
 import { Href, useRouter } from "expo-router";
 import { useState } from "react";
-import { Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Tap } from "./button";
+import { colors } from "../lib/theme";
 
 type MenuItem = { label: string; description: string; href: Href };
 
@@ -42,7 +44,7 @@ export function BurgerMenuButton() {
 
   return (
     <>
-      <TouchableOpacity
+      <Tap
         onPress={() => setOpen(true)}
         hitSlop={10}
         accessibilityRole="button"
@@ -52,7 +54,7 @@ export function BurgerMenuButton() {
         <View style={styles.bar} />
         <View style={styles.bar} />
         <View style={styles.bar} />
-      </TouchableOpacity>
+      </Tap>
 
       <Modal
         visible={open}
@@ -69,7 +71,7 @@ export function BurgerMenuButton() {
           >
             <Text style={styles.menuTitle}>Menu</Text>
             {MENU_ITEMS.map((item) => (
-              <TouchableOpacity
+              <Tap
                 key={item.label}
                 style={styles.menuItem}
                 onPress={() => go(item.href)}
@@ -77,7 +79,7 @@ export function BurgerMenuButton() {
               >
                 <Text style={styles.menuItemLabel}>{item.label}</Text>
                 <Text style={styles.menuItemDescription}>{item.description}</Text>
-              </TouchableOpacity>
+              </Tap>
             ))}
           </Pressable>
         </Pressable>
@@ -104,19 +106,19 @@ const styles = StyleSheet.create({
   bar: {
     height: 3,
     borderRadius: 2,
-    backgroundColor: "#2B2118",
+    backgroundColor: colors.onBg,
   },
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(43, 33, 24, 0.35)",
+    backgroundColor: colors.overlay,
   },
   panel: {
     width: "78%",
     maxWidth: 320,
     height: "100%",
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
     paddingHorizontal: 20,
-    shadowColor: "#000",
+    shadowColor: colors.shadow,
     shadowOpacity: 0.15,
     shadowRadius: 12,
     shadowOffset: { width: 2, height: 0 },
@@ -125,14 +127,14 @@ const styles = StyleSheet.create({
   menuTitle: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
     marginBottom: 12,
   },
   menuItem: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 16,
     marginBottom: 10,
@@ -140,11 +142,11 @@ const styles = StyleSheet.create({
   menuItemLabel: {
     fontSize: 17,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.ink,
   },
   menuItemDescription: {
     fontSize: 13,
-    color: "#8A7A68",
+    color: colors.muted,
     marginTop: 2,
   },
 });

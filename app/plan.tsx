@@ -4,7 +4,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { Alert } from "../lib/alert";
@@ -17,6 +16,8 @@ import {
 } from "./notifications";
 import { ActiveStep, PlanStep, usePlans } from "./plan-store";
 import { getRecipeColor } from "./recipe-colors";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 // Formats a countdown (or any duration) as zero-padded hh:mm:ss
 function formatCountdown(totalSeconds: number): string {
@@ -223,19 +224,19 @@ export default function PlanScreen() {
               Not in your Saved Plans. It stays here while the app is open, until you finish it.
             </Text>
             <View style={styles.tempButtons}>
-              <TouchableOpacity style={styles.tempSave} onPress={keepTemp}>
+              <Tap style={styles.tempSave} onPress={keepTemp}>
                 <Text style={styles.tempSaveText}>Save as Plan</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.tempFinish} onPress={finishTemp}>
+              </Tap>
+              <Tap style={styles.tempFinish} onPress={finishTemp}>
                 <Text style={styles.tempFinishText}>Finish</Text>
-              </TouchableOpacity>
+              </Tap>
             </View>
           </View>
         )}
 
         <Text style={styles.sectionTitle}>Shopping List</Text>
         {plan.ingredients.map((ing, idx) => (
-          <TouchableOpacity
+          <Tap
             key={idx}
             style={styles.checklistRow}
             onPress={() => toggleIngredientChecked(idx)}
@@ -253,7 +254,7 @@ export default function PlanScreen() {
             >
               {ing.name} — {formatAmounts(ing.amounts)}
             </Text>
-          </TouchableOpacity>
+          </Tap>
         ))}
 
         <Text style={styles.sectionTitle}>Steps</Text>
@@ -339,20 +340,20 @@ export default function PlanScreen() {
                   ) : (
                     <Text style={styles.timerText}>In progress</Text>
                   )}
-                  <TouchableOpacity
+                  <Tap
                     style={styles.clearButton}
                     onPress={() => clearActiveStep(step.id)}
                   >
                     <Text style={styles.clearButtonText}>Clear</Text>
-                  </TouchableOpacity>
+                  </Tap>
                 </View>
               ) : (
-                <TouchableOpacity
+                <Tap
                   style={styles.startButton}
                   onPress={() => startStep(step)}
                 >
                   <Text style={styles.startButtonText}>Mark In Progress</Text>
-                </TouchableOpacity>
+                </Tap>
               )}
             </View>
           );
@@ -364,7 +365,7 @@ export default function PlanScreen() {
 
 const styles = StyleSheet.create({
   tempBanner: {
-    backgroundColor: "#F3E4D3",
+    backgroundColor: colors.secondary,
     borderRadius: 12,
     padding: 14,
     marginBottom: 16,
@@ -372,11 +373,11 @@ const styles = StyleSheet.create({
   tempTitle: {
     fontSize: 15,
     fontWeight: "700",
-    color: "#8A5A2E",
+    color: colors.text,
   },
   tempText: {
     fontSize: 13,
-    color: "#6B5A48",
+    color: colors.text,
     marginTop: 2,
   },
   tempButtons: {
@@ -386,60 +387,63 @@ const styles = StyleSheet.create({
   },
   tempSave: {
     flex: 1,
-    backgroundColor: "#D97B4F",
+    backgroundColor: colors.accent,
     borderRadius: 10,
     paddingVertical: 10,
     alignItems: "center",
   },
   tempSaveText: {
-    color: "#FFFFFF",
+    color: colors.onAccent,
     fontWeight: "700",
     fontSize: 15,
   },
   tempFinish: {
     flex: 1,
     borderWidth: 1,
-    borderColor: "#B04A3B",
+    borderColor: colors.danger,
     borderRadius: 10,
     paddingVertical: 10,
     alignItems: "center",
   },
   tempFinishText: {
-    color: "#B04A3B",
+    color: colors.danger,
     fontWeight: "700",
     fontSize: 15,
   },
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
-    padding: 20,
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    padding: 14,
     paddingBottom: 60,
   },
   emptyText: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
     marginTop: 40,
   },
   sectionTitle: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
     marginTop: 20,
     marginBottom: 10,
   },
   hint: {
     fontSize: 12,
-    color: "#A89885",
+    color: colors.onBgMuted,
     marginBottom: 14,
     marginTop: -4,
   },
   detailLine: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.onBg,
     marginBottom: 6,
   },
   checklistRow: {
@@ -452,49 +456,49 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: "#D9CFC3",
+    borderColor: colors.borderStrong,
     marginRight: 12,
     alignItems: "center",
     justifyContent: "center",
   },
   checkboxChecked: {
-    backgroundColor: "#D97B4F",
-    borderColor: "#D97B4F",
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   checkmark: {
-    color: "#fff",
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: "700",
   },
   checklistText: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.onBg,
     flexShrink: 1,
   },
   checklistTextChecked: {
-    color: "#A89885",
+    color: colors.onBgMuted,
     textDecorationLine: "line-through",
   },
   stepCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderLeftWidth: 5,
     borderRadius: 12,
     padding: 14,
     marginBottom: 12,
   },
   stepCardActive: {
-    borderColor: "#D97B4F",
+    borderColor: colors.accent,
     borderWidth: 2,
-    backgroundColor: "#FBEFE6",
+    backgroundColor: colors.selected,
   },
   stepTopRow: {
     flexDirection: "row",
     alignItems: "flex-start",
   },
   offsetBadge: {
-    backgroundColor: "#D97B4F",
+    backgroundColor: colors.accent,
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -503,7 +507,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   offsetBadgeText: {
-    color: "#fff",
+    color: colors.onAccent,
     fontSize: 12,
     fontWeight: "700",
   },
@@ -514,15 +518,15 @@ const styles = StyleSheet.create({
   },
   recipeTag: {
     fontSize: 11,
-    color: "#8A5A2E",
+    color: colors.text,
     fontWeight: "700",
     textTransform: "uppercase",
   },
   appetizerBadge: {
     fontSize: 10,
     fontWeight: "700",
-    color: "#fff",
-    backgroundColor: "#5B8C5A",
+    color: colors.onAccent,
+    backgroundColor: colors.success,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -531,16 +535,16 @@ const styles = StyleSheet.create({
   },
   stepText: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.ink,
     marginBottom: 2,
   },
   stepDescription: {
     fontSize: 13,
-    color: "#8A7A68",
+    color: colors.muted,
   },
   stepIngredients: {
     fontSize: 12,
-    color: "#8A5A2E",
+    color: colors.text,
     fontStyle: "italic",
     marginTop: 2,
   },
@@ -549,11 +553,11 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: "#F0E6D8",
+    backgroundColor: colors.surfaceAlt,
     borderRadius: 8,
   },
   startButtonText: {
-    color: "#8A5A2E",
+    color: colors.text,
     fontWeight: "600",
     fontSize: 14,
   },
@@ -566,21 +570,21 @@ const styles = StyleSheet.create({
   timerText: {
     fontSize: 22,
     fontWeight: "700",
-    color: "#D97B4F",
+    color: colors.accent,
   },
   timerTextDone: {
-    color: "#B04A3B",
+    color: colors.danger,
   },
   clearButton: {
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
   },
   clearButtonText: {
-    color: "#8A7A68",
+    color: colors.muted,
     fontWeight: "600",
     fontSize: 13,
   },

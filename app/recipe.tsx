@@ -5,7 +5,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -17,6 +16,8 @@ import { buildQuickPlan } from "../lib/quick-plan";
 import { ApiError, recipeApi } from "../lib/recipe-api";
 import { usePlans } from "./plan-store";
 import { describeRecipeError, Recipe, Step, useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 const UNIT_SECONDS = { s: 1, m: 60, h: 3600 } as const;
 const UNIT_LABEL = { s: "sec", m: "min", h: "hr" } as const;
@@ -90,7 +91,7 @@ export default function RecipeScreen() {
           ) : error ? (
             <Text style={styles.emptyText}>{error}</Text>
           ) : (
-            <ActivityIndicator color="#D97B4F" />
+            <ActivityIndicator color={colors.onBg} />
           )}
         </View>
       </SafeAreaView>
@@ -181,13 +182,13 @@ export default function RecipeScreen() {
               by {recipe.isMine ? "you" : (recipe.authorName ?? "unknown cook")}
             </Text>
           </View>
-          <SaveButton recipeId={recipe.id} saved={recipe.isSaved} onChange={onSavedChange} />
+          <SaveButton recipeId={recipe.id} saved={recipe.isSaved} onChange={onSavedChange} onPage />
         </View>
         <Text style={recipe.isPublic ? styles.publishedBadge : styles.privateBadge}>
           {recipe.isPublic ? "Published to Discover" : "Private"}
         </Text>
 
-        <TouchableOpacity
+        <Tap
           style={styles.makeButton}
           onPress={makeThis}
           disabled={recipe.steps.length === 0}
@@ -197,7 +198,7 @@ export default function RecipeScreen() {
           <Text style={styles.makeButtonText}>
             {cookingThis ? "▶ Resume Cooking" : "▶ Make This"}
           </Text>
-        </TouchableOpacity>
+        </Tap>
 
         {/* At a glance */}
         <View style={styles.stats}>
@@ -259,16 +260,16 @@ export default function RecipeScreen() {
 
         {canEditHere && (
           <View style={styles.actions}>
-            <TouchableOpacity
+            <Tap
               style={styles.editButton}
               onPress={() => router.push(`/new-recipe?id=${recipe.id}`)}
               disabled={deleting}
             >
               <Text style={styles.editButtonText}>Edit Recipe</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.deleteButton} onPress={confirmDelete} disabled={deleting}>
+            </Tap>
+            <Tap style={styles.deleteButton} onPress={confirmDelete} disabled={deleting}>
               <Text style={styles.deleteButtonText}>{deleting ? "Deleting..." : "Delete"}</Text>
-            </TouchableOpacity>
+            </Tap>
           </View>
         )}
       </ScrollView>
@@ -290,10 +291,13 @@ function Stat({ value, label }: { value: string; label: string }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
-    paddingHorizontal: 24,
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 40,
   },
@@ -301,27 +305,27 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 32,
+    paddingHorizontal: 20,
   },
   emptyText: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
   },
   errorBanner: {
-    backgroundColor: "#F6E3DE",
+    backgroundColor: colors.dangerSurface,
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
   },
   errorText: {
     fontSize: 13,
-    color: "#B04A3B",
+    color: colors.danger,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.onBg,
   },
   metaRow: {
     flexDirection: "row",
@@ -338,31 +342,31 @@ const styles = StyleSheet.create({
   },
   authorText: {
     fontSize: 15,
-    color: "#4A3B2C",
+    color: colors.onBg,
     fontWeight: "600",
     flexShrink: 1,
   },
   publishedBadge: {
     fontSize: 12,
-    color: "#5E8A4F",
+    color: colors.onBg,
     fontWeight: "600",
     marginTop: 8,
   },
   privateBadge: {
     fontSize: 12,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     fontWeight: "600",
     marginTop: 8,
   },
   makeButton: {
-    backgroundColor: "#D97B4F",
+    backgroundColor: colors.primary,
     borderRadius: 12,
-    paddingVertical: 15,
+    paddingVertical: 10,
     alignItems: "center",
     marginTop: 18,
   },
   makeButtonText: {
-    color: "#FFFFFF",
+    color: colors.onPrimary,
     fontWeight: "700",
     fontSize: 17,
   },
@@ -370,13 +374,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 10,
     marginTop: 14,
-    marginBottom: 24,
+    marginBottom: 14,
   },
   stat: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
     paddingVertical: 12,
     paddingHorizontal: 6,
@@ -385,32 +389,32 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 18,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.ink,
   },
   statLabel: {
     fontSize: 12,
-    color: "#8A7A68",
+    color: colors.muted,
     marginTop: 2,
   },
   sectionHeading: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
     marginBottom: 8,
   },
   muted: {
     fontSize: 14,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     paddingVertical: 8,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
-    marginBottom: 24,
+    marginBottom: 14,
   },
   ingredientRow: {
     flexDirection: "row",
@@ -421,22 +425,22 @@ const styles = StyleSheet.create({
   },
   rowBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: "#EFE8DE",
+    borderBottomColor: colors.borderSoft,
   },
   ingredientName: {
     fontSize: 15,
-    color: "#2B2118",
+    color: colors.ink,
     flexShrink: 1,
   },
   ingredientAmount: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#8A5A2E",
+    color: colors.text,
   },
   stepCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
@@ -450,12 +454,12 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: "#D97B4F",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
   },
   stepNumberText: {
-    color: "#FFFFFF",
+    color: colors.onAccent,
     fontWeight: "700",
     fontSize: 14,
   },
@@ -463,13 +467,13 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.ink,
   },
   timeChip: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#8A5A2E",
-    backgroundColor: "#F3E4D3",
+    color: colors.text,
+    backgroundColor: colors.secondary,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
@@ -477,7 +481,7 @@ const styles = StyleSheet.create({
   },
   stepDescription: {
     fontSize: 14,
-    color: "#4A3B2C",
+    color: colors.text,
     marginTop: 8,
     marginLeft: 38,
     lineHeight: 20,
@@ -491,10 +495,10 @@ const styles = StyleSheet.create({
   },
   useChip: {
     fontSize: 12,
-    color: "#4A3B2C",
-    backgroundColor: "#F3EEE6",
+    color: colors.text,
+    backgroundColor: colors.surfaceAlt,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 8,
@@ -507,26 +511,27 @@ const styles = StyleSheet.create({
   },
   editButton: {
     flex: 2,
-    backgroundColor: "#D97B4F",
+    backgroundColor: colors.primary,
     borderRadius: 12,
-    paddingVertical: 14,
+    paddingVertical: 10,
     alignItems: "center",
   },
   editButtonText: {
-    color: "#FFFFFF",
+    color: colors.onPrimary,
     fontWeight: "700",
     fontSize: 16,
   },
   deleteButton: {
+    backgroundColor: colors.surface,
     flex: 1,
     borderWidth: 1,
-    borderColor: "#B04A3B",
+    borderColor: colors.danger,
     borderRadius: 12,
-    paddingVertical: 14,
+    paddingVertical: 10,
     alignItems: "center",
   },
   deleteButtonText: {
-    color: "#B04A3B",
+    color: colors.danger,
     fontWeight: "700",
     fontSize: 16,
   },

@@ -7,7 +7,6 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,6 +14,9 @@ import { Pagination } from "../components/pagination";
 import { SharedRecipeCard } from "../components/shared-recipe-card";
 import { DiscoverPage, discoverApi } from "../lib/recipe-api";
 import { describeRecipeError, Recipe, useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors, MAX_CONTENT_WIDTH } from "../lib/theme";
+import { CardGrid } from "../components/card-grid";
 
 const POLL_INTERVAL_MS = 15000;
 const SEARCH_DEBOUNCE_MS = 350;
@@ -121,7 +123,7 @@ export default function DiscoverScreen() {
             value={input}
             onChangeText={setInput}
             placeholder="Search by recipe, ingredient or username"
-            placeholderTextColor="#B5A898"
+            placeholderTextColor={colors.faint}
             autoCapitalize="none"
             autoCorrect={false}
             returnKeyType="search"
@@ -132,14 +134,14 @@ export default function DiscoverScreen() {
             accessibilityLabel="Search recipes"
           />
           {input.length > 0 && (
-            <TouchableOpacity
+            <Tap
               onPress={() => setInput("")}
               hitSlop={8}
               accessibilityRole="button"
               accessibilityLabel="Clear search"
             >
               <Text style={styles.clearText}>✕</Text>
-            </TouchableOpacity>
+            </Tap>
           )}
         </View>
 
@@ -150,7 +152,7 @@ export default function DiscoverScreen() {
         )}
 
         {loading ? (
-          <ActivityIndicator style={{ marginTop: 40 }} color="#D97B4F" />
+          <ActivityIndicator style={{ marginTop: 40 }} color={colors.onBg} />
         ) : recipes.length === 0 ? (
           <View style={styles.emptyWrap}>
             <Text style={styles.emptyText}>
@@ -160,9 +162,9 @@ export default function DiscoverScreen() {
                   ? `No published recipes match “${query}”. Try a recipe name, an ingredient, or a username.`
                   : "No one has published a recipe yet. Turn on “Publish to Discover” when saving a recipe to share yours."}
             </Text>
-            <TouchableOpacity onPress={onRefresh} disabled={refreshing}>
+            <Tap onPress={onRefresh} disabled={refreshing}>
               <Text style={styles.retryText}>{refreshing ? "Refreshing..." : "Refresh"}</Text>
-            </TouchableOpacity>
+            </Tap>
           </View>
         ) : (
           <ScrollView
@@ -171,20 +173,25 @@ export default function DiscoverScreen() {
             contentContainerStyle={{ paddingBottom: 20 }}
             keyboardShouldPersistTaps="handled"
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#D97B4F" />
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.onBg} />
             }
           >
             <Text style={styles.intro}>
               {searching ? `${total} ${total === 1 ? "match" : "matches"}` : `${total} published`}
               {pageCount > 1 ? `  ·  showing ${firstShown}–${lastShown}` : ""}
             </Text>
-            {recipes.map((r) => (
-              <SharedRecipeCard
-                key={r.id}
-                recipe={r}
-                onSavedChange={(saved) => onSavedChange(r, saved)}
-              />
-            ))}
+            <CardGrid
+              items={recipes}
+              keyOf={(r) => r.id}
+              hasImage={(r) => !!r.imageUrl}
+              renderItem={(r) => (
+                <SharedRecipeCard
+                  recipe={r}
+                  tinted={true}
+                  onSavedChange={(saved) => onSavedChange(r, saved)}
+                />
+              )}
+            />
             <Pagination page={page} pageCount={pageCount} onChange={goToPage} />
           </ScrollView>
         )}
@@ -196,50 +203,54 @@ export default function DiscoverScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
     flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: 12,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    width: "100%",
+    maxWidth: MAX_CONTENT_WIDTH,
+    alignSelf: "center",
   },
   searchRow: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    marginBottom: 12,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    marginBottom: 8,
   },
   searchInput: {
     flex: 1,
-    paddingVertical: 12,
-    fontSize: 16,
-    color: "#2B2118",
+    paddingVertical: 9,
+    fontSize: 15,
+    color: colors.ink,
   },
   clearText: {
     fontSize: 16,
-    color: "#8A7A68",
+    color: colors.muted,
     paddingLeft: 8,
   },
   intro: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
-    marginBottom: 8,
+    letterSpacing: 0.5,
+    marginBottom: 4,
   },
   errorBanner: {
-    backgroundColor: "#F6E3DE",
+    backgroundColor: colors.dangerSurface,
     borderRadius: 10,
-    padding: 12,
-    marginBottom: 16,
+    padding: 10,
+    marginBottom: 10,
   },
   errorText: {
     fontSize: 13,
-    color: "#B04A3B",
+    color: colors.danger,
   },
   emptyWrap: {
     flex: 1,
@@ -247,13 +258,13 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
     marginTop: 40,
   },
   retryText: {
     fontSize: 15,
-    color: "#D97B4F",
+    color: colors.onBg,
     fontWeight: "700",
     marginTop: 16,
   },

@@ -1,4 +1,6 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { Tap } from "./button";
+import { colors } from "../lib/theme";
 
 // Which page numbers to show: always the first and last, the current page
 // and its neighbours, with "…" filling any gaps. e.g. on page 6 of 12:
@@ -73,7 +75,7 @@ function PageButton({
   accessibilityLabel: string;
 }) {
   return (
-    <TouchableOpacity
+    <Tap
       style={[styles.button, active && styles.buttonActive, disabled && { opacity: 0.35 }]}
       onPress={onPress}
       disabled={disabled || active}
@@ -82,7 +84,7 @@ function PageButton({
       accessibilityState={{ selected: !!active, disabled: !!disabled }}
     >
       <Text style={[styles.label, active && styles.labelActive]}>{label}</Text>
-    </TouchableOpacity>
+    </Tap>
   );
 }
 
@@ -102,26 +104,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
-    backgroundColor: "#FFFFFF",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: "center",
     justifyContent: "center",
   },
   buttonActive: {
-    backgroundColor: "#D97B4F",
-    borderColor: "#D97B4F",
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   label: {
     fontSize: 15,
     fontWeight: "700",
-    color: "#4A3B2C",
+    color: colors.text,
   },
   labelActive: {
-    color: "#FFFFFF",
+    color: colors.onAccent,
   },
   gap: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.muted,
     paddingHorizontal: 2,
   },
 });

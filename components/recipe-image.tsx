@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Image, ImageStyle, StyleProp } from "react-native";
 import { apiUrl } from "../lib/recipe-api";
+import { colors } from "../lib/theme";
 
 // A recipe's picture, filling the width at 4:3. Renders nothing if the
 // recipe has no picture (or it fails to load).
@@ -16,7 +17,7 @@ export function RecipeImage({
   return (
     <Image
       source={{ uri: apiUrl(imageUrl) }}
-      style={[{ width: "100%", aspectRatio: 4 / 3, borderRadius: 10, backgroundColor: "#E0D5C7" }, style]}
+      style={[{ width: "100%", aspectRatio: 4 / 3, borderRadius: 10, backgroundColor: colors.border }, style]}
       onError={() => setFailedUrl(imageUrl)}
       accessibilityIgnoresInvertColors
     />

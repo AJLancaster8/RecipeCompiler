@@ -1,0 +1,84 @@
+{
+  "colors": {
+    "bg": "#FFE5D9",
+    "onBg": "#3F2B33",
+    "onBgMuted": "#6B525A",
+    "overlay": "rgba(63, 43, 51, 0.55)",
+
+    "surface": "#FFF8F5",
+    "surfaceHover": "#FFEFE8",
+    "surfacePressed": "#FFE3D8",
+    "surfaceAlt": "#F9D9CF",
+    "selected": "#FFCAD4",
+    "blossom": "#F4ACB7",
+    "border": "#EBC8C2",
+    "borderSoft": "#F3D8D0",
+    "borderStrong": "#CDAEB1",
+
+    "ink": "#3F2B33",
+    "text": "#5A424A",
+    "muted": "#7A6168",
+    "faint": "#9D8189",
+
+    "primary": "#A8445F",
+    "primaryHover": "#B5506B",
+    "primaryPressed": "#8A3249",
+    "onPrimary": "#FFF8F5",
+
+    "accent": "#A8445F",
+    "accentHover": "#B5506B",
+    "accentPressed": "#8A3249",
+    "onAccent": "#FFF8F5",
+
+    "secondary": "#D8E2DC",
+    "secondaryHover": "#C7D5CC",
+    "secondaryPressed": "#B4C6BB",
+    "onSecondary": "#3F2B33",
+
+    "danger": "#B3261E",
+    "dangerHover": "#C4332A",
+    "dangerPressed": "#8E1D17",
+    "dangerSurface": "#FBD3CF",
+    "success": "#3F6B58",
+    "successHover": "#4B7A66",
+    "successPressed": "#315545",
+
+    "shadeDark": "#3F2B33",
+    "shadeLight": "#FFF8F5",
+    "hoverOverlay": "rgba(63, 43, 51, 0.07)",
+    "pressedOverlay": "rgba(63, 43, 51, 0.14)",
+    "onBgHoverOverlay": "rgba(63, 43, 51, 0.07)",
+    "onBgPressedOverlay": "rgba(63, 43, 51, 0.14)",
+
+    "transparent": "transparent",
+    "shadow": "#000000"
+  },
+  "recipePalette": [
+    "#D97B4F",
+    "#4F7CAC",
+    "#5B8C5A",
+    "#A65DA6",
+    "#C9A227",
+    "#3C9D9B",
+    "#B04A3B",
+    "#8A5A2E"
+  ],
+  "cardTints": [
+    "#FFF8F5",
+    "#FFEEF1",
+    "#EEF4F0",
+    "#FFF3DC",
+    "#F1ECF6",
+    "#E9F1F7",
+    "#F6EEE3",
+    "#FDE9EC"
+  ],
+  "avatarPalette": [
+    "#D97B4F",
+    "#7A9E7E",
+    "#8A6FB0",
+    "#C9A227",
+    "#4F8FB8",
+    "#B85C7A"
+  ]
+}

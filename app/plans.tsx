@@ -4,13 +4,14 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { Alert } from "../lib/alert";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { usePlans } from "./plan-store";
 import { useRecipes } from "./recipe-store";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 export default function PlansScreen() {
   const router = useRouter();
@@ -44,16 +45,16 @@ export default function PlansScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <TouchableOpacity
+        <Tap
           style={[styles.newPlanButton, !canCreate && { opacity: 0.6 }]}
           onPress={newPlan}
           accessibilityRole="button"
         >
           <Text style={styles.newPlanButtonText}>+ New Plan</Text>
-        </TouchableOpacity>
+        </Tap>
 
         {loading ? (
-          <ActivityIndicator style={{ marginTop: 40 }} color="#D97B4F" />
+          <ActivityIndicator style={{ marginTop: 40 }} color={colors.onBg} />
         ) : plans.length === 0 ? (
           <Text style={styles.emptyText}>
             No saved plans yet. Tap “+ New Plan” to combine your recipes (or
@@ -65,16 +66,16 @@ export default function PlansScreen() {
             contentContainerStyle={{ paddingBottom: 20 }}
           >
             {plans.map((p) => (
-              <TouchableOpacity
+              <Tap
                 key={p.id}
                 style={styles.planCard}
                 onPress={() => router.push(`/plan?id=${p.id}`)}
               >
                 <View style={styles.planCardHeader}>
                   <Text style={styles.planCardTitle}>{p.name}</Text>
-                  <TouchableOpacity onPress={() => confirmDelete(p.id, p.name)}>
+                  <Tap onPress={() => confirmDelete(p.id, p.name)}>
                     <Text style={styles.deleteText}>Delete</Text>
-                  </TouchableOpacity>
+                  </Tap>
                 </View>
                 <Text style={styles.planCardMeta}>
                   {p.steps.length} step{p.steps.length !== 1 ? "s" : ""} ·{" "}
@@ -87,7 +88,7 @@ export default function PlansScreen() {
                     {p.activeSteps.length !== 1 ? "s" : ""} in progress
                   </Text>
                 )}
-              </TouchableOpacity>
+              </Tap>
             ))}
           </ScrollView>
         )}
@@ -99,39 +100,42 @@ export default function PlansScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
     flex: 1,
     alignItems: "center",
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
     paddingTop: 20,
   },
   newPlanButton: {
-    backgroundColor: "#D97B4F",
-    paddingVertical: 14,
+    backgroundColor: colors.primary,
+    paddingVertical: 10,
     borderRadius: 12,
     alignItems: "center",
     width: "100%",
     marginBottom: 16,
   },
   newPlanButtonText: {
-    color: "#fff",
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: "700",
   },
   emptyText: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
     marginTop: 24,
   },
   planCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 12,
-    padding: 16,
+    padding: 12,
     marginBottom: 12,
     width: "100%",
   },
@@ -144,23 +148,23 @@ const styles = StyleSheet.create({
   planCardTitle: {
     fontSize: 17,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.ink,
     flexShrink: 1,
     marginRight: 12,
   },
   deleteText: {
     fontSize: 13,
-    color: "#B04A3B",
+    color: colors.danger,
     fontWeight: "600",
   },
   planCardMeta: {
     fontSize: 13,
-    color: "#8A7A68",
+    color: colors.muted,
   },
   inProgressTag: {
     marginTop: 6,
     fontSize: 12,
-    color: "#D97B4F",
+    color: colors.accent,
     fontWeight: "700",
   },
 });

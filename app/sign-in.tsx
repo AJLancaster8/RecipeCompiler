@@ -7,12 +7,13 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../lib/auth";
 import { ApiError } from "../lib/recipe-api";
+import { Tap } from "../components/button";
+import { colors } from "../lib/theme";
 
 type Mode = "signIn" | "register";
 
@@ -110,7 +111,7 @@ export default function SignInScreen() {
               isRegister ? emailRef.current?.focus() : passwordRef.current?.focus()
             }
             placeholder={isRegister ? "e.g. chef_alex" : ""}
-            placeholderTextColor="#B5A898"
+            placeholderTextColor={colors.faint}
             editable={!busy}
           />
 
@@ -130,7 +131,7 @@ export default function SignInScreen() {
                 returnKeyType="next"
                 onSubmitEditing={() => passwordRef.current?.focus()}
                 placeholder="you@example.com"
-                placeholderTextColor="#B5A898"
+                placeholderTextColor={colors.faint}
                 editable={!busy}
               />
             </>
@@ -151,7 +152,7 @@ export default function SignInScreen() {
               isRegister ? confirmRef.current?.focus() : submit()
             }
             placeholder={isRegister ? "At least 8 characters" : ""}
-            placeholderTextColor="#B5A898"
+            placeholderTextColor={colors.faint}
             editable={!busy}
           />
 
@@ -169,33 +170,33 @@ export default function SignInScreen() {
                 textContentType="newPassword"
                 returnKeyType="go"
                 onSubmitEditing={submit}
-                placeholderTextColor="#B5A898"
+                placeholderTextColor={colors.faint}
                 editable={!busy}
               />
             </>
           )}
 
-          <TouchableOpacity
+          <Tap
             style={[styles.primaryButton, busy && { opacity: 0.7 }]}
             onPress={submit}
             disabled={busy}
           >
             {busy ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.primaryButtonText}>
                 {isRegister ? "Create Account" : "Sign In"}
               </Text>
             )}
-          </TouchableOpacity>
+          </Tap>
 
-          <TouchableOpacity onPress={switchMode} disabled={busy}>
+          <Tap onPress={switchMode} disabled={busy}>
             <Text style={styles.switchText}>
               {isRegister
                 ? "Already have an account? Sign in"
                 : "New here? Create an account"}
             </Text>
-          </TouchableOpacity>
+          </Tap>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -205,74 +206,74 @@ export default function SignInScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FAF7F2",
+    backgroundColor: colors.bg,
   },
   container: {
     flexGrow: 1,
     justifyContent: "center",
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
     paddingVertical: 40,
     width: "100%",
     maxWidth: 420,
     alignSelf: "center",
   },
   title: {
-    fontSize: 30,
+    fontSize: 24,
     fontWeight: "700",
-    color: "#2B2118",
+    color: colors.onBg,
     textAlign: "center",
   },
   subtitle: {
     fontSize: 15,
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textAlign: "center",
     marginTop: 6,
-    marginBottom: 28,
+    marginBottom: 16,
   },
   errorBanner: {
-    backgroundColor: "#F6E3DE",
+    backgroundColor: colors.dangerSurface,
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
   },
   errorText: {
     fontSize: 13,
-    color: "#B04A3B",
+    color: colors.danger,
   },
   label: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#8A7A68",
+    color: colors.onBgMuted,
     textTransform: "uppercase",
     marginBottom: 6,
   },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E0D5C7",
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: "#2B2118",
+    color: colors.ink,
     marginBottom: 16,
   },
   primaryButton: {
-    backgroundColor: "#D97B4F",
-    paddingVertical: 16,
+    backgroundColor: colors.primary,
+    paddingVertical: 11,
     borderRadius: 12,
     alignItems: "center",
     marginTop: 8,
-    marginBottom: 20,
+    marginBottom: 12,
   },
   primaryButtonText: {
-    color: "#fff",
+    color: colors.onPrimary,
     fontSize: 17,
     fontWeight: "700",
   },
   switchText: {
     fontSize: 15,
-    color: "#D97B4F",
+    color: colors.onBg,
     fontWeight: "700",
     textAlign: "center",
   },
