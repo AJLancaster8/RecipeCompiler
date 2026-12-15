@@ -41,3 +41,21 @@ app-example
 # generated native folders
 /ios
 /android
+
+# ---- user data: never commit ----
+# The server's databases (accounts, password hashes, sessions, recipes,
+# pictures, saves) and their backups.
+server/data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.bak
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.AdminAccount.txt

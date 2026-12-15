@@ -1,6 +1,7 @@
 import { Href, useRouter } from "expo-router";
 import { useState } from "react";
-import { Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import * as Dialog from "@rn-primitives/dialog";
+import { Platform, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Tap } from "./button";
 import { colors } from "../lib/theme";
@@ -56,20 +57,13 @@ export function BurgerMenuButton() {
         <View style={styles.bar} />
       </Tap>
 
-      <Modal
-        visible={open}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setOpen(false)}
-      >
-        {/* Tapping the dimmed area closes the menu */}
-        <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
-          <Pressable
-            style={[styles.panel, { paddingTop: insets.top + 20 }]}
-            // Taps inside the panel shouldn't close it
-            onPress={() => {}}
-          >
-            <Text style={styles.menuTitle}>Menu</Text>
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Portal>
+          {/* Tapping the dimmed area closes the menu */}
+          <Dialog.Overlay style={styles.backdrop} onPress={() => setOpen(false)} />
+          <Dialog.Content style={StyleSheet.flatten([styles.panel, { paddingTop: insets.top + 20 }])}>
+            <Dialog.Title style={styles.menuTitle}>Menu</Dialog.Title>
+            <Dialog.Description style={styles.srOnly}>Go to another part of the app</Dialog.Description>
             {MENU_ITEMS.map((item) => (
               <Tap
                 key={item.label}
@@ -81,12 +75,21 @@ export function BurgerMenuButton() {
                 <Text style={styles.menuItemDescription}>{item.description}</Text>
               </Tap>
             ))}
-          </Pressable>
-        </Pressable>
-      </Modal>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }
+
+// Covers the whole window (position: fixed on the web so it ignores scrolling).
+const fixedFill = {
+  position: Platform.OS === "web" ? ("fixed" as "absolute") : ("absolute" as const),
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+};
 
 const styles = StyleSheet.create({
   burger: {
@@ -109,13 +112,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.onBg,
   },
   backdrop: {
-    flex: 1,
+    ...fixedFill,
     backgroundColor: colors.overlay,
   },
+  srOnly: {
+    position: "absolute",
+    width: 1,
+    height: 1,
+    opacity: 0,
+  },
   panel: {
+    ...fixedFill,
+    right: undefined,
     width: "78%",
     maxWidth: 320,
-    height: "100%",
     backgroundColor: colors.bg,
     paddingHorizontal: 20,
     shadowColor: colors.shadow,

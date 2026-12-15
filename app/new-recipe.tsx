@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
+import { ChipGroup } from "../components/ui/toggle-group";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Dimensions,
@@ -621,34 +622,13 @@ export default function RecipeFormScreen() {
                   <Text style={styles.chipsLabel}>
                     Ingredients used in this step
                   </Text>
-                  <View style={styles.ingredientChipsWrap}>
-                    {ingredients
+                  <ChipGroup
+                    values={item.ingredientIds.map(String)}
+                    onToggle={(id) => toggleStepIngredient(item.id, Number(id))}
+                    options={ingredients
                       .filter((i) => i.name.trim().length > 0)
-                      .map((ing) => {
-                        const selected = item.ingredientIds.includes(ing.id);
-                        return (
-                          <Tap
-                            key={ing.id}
-                            style={[
-                              styles.chip,
-                              selected && styles.chipSelected,
-                            ]}
-                            onPress={() =>
-                              toggleStepIngredient(item.id, ing.id)
-                            }
-                          >
-                            <Text
-                              style={[
-                                styles.chipText,
-                                selected && styles.chipTextSelected,
-                              ]}
-                            >
-                              {ing.name.trim()}
-                            </Text>
-                          </Tap>
-                        );
-                      })}
-                  </View>
+                      .map((ing) => ({ value: String(ing.id), label: ing.name.trim() }))}
+                  />
                 </>
               )}
 

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import * as AvatarPrimitive from "@rn-primitives/avatar";
+import { StyleSheet, Text } from "react-native";
 import { apiUrl } from "../lib/recipe-api";
 import { avatarPalette, colors } from "../lib/theme";
 
@@ -14,7 +14,8 @@ function colorFor(name: string) {
 }
 
 // A round profile picture, or the username's first letter if there isn't
-// one (or it fails to load).
+// one (or it fails to load). Built on the headless Avatar primitive, which
+// handles the loading / failed states.
 export function Avatar({
   username,
   avatarUrl,
@@ -24,30 +25,26 @@ export function Avatar({
   avatarUrl: string | null | undefined;
   size?: number;
 }) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const round = { width: size, height: size, borderRadius: size / 2 };
-
-  if (avatarUrl && failedUrl !== avatarUrl) {
-    return (
-      <Image
-        source={{ uri: apiUrl(avatarUrl) }}
-        style={[styles.image, round]}
-        onError={() => setFailedUrl(avatarUrl)}
-        accessibilityLabel={`${username}'s profile picture`}
-      />
-    );
-  }
-
   return (
-    <View style={[styles.fallback, round, { backgroundColor: colorFor(username) }]}>
-      <Text style={[styles.initial, { fontSize: size * 0.45 }]}>
-        {username.slice(0, 1).toUpperCase()}
-      </Text>
-    </View>
+    <AvatarPrimitive.Root alt={`${username}'s profile picture`} style={StyleSheet.flatten([styles.root, round])}>
+      {avatarUrl ? (
+        <AvatarPrimitive.Image source={{ uri: apiUrl(avatarUrl) }} style={StyleSheet.flatten([styles.image, round])} />
+      ) : null}
+      <AvatarPrimitive.Fallback style={StyleSheet.flatten([styles.fallback, round, { backgroundColor: colorFor(username) }])}>
+        <Text style={[styles.initial, { fontSize: size * 0.45 }]}>
+          {username.slice(0, 1).toUpperCase()}
+        </Text>
+      </AvatarPrimitive.Fallback>
+    </AvatarPrimitive.Root>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    overflow: "hidden",
+    backgroundColor: colors.border,
+  },
   image: {
     backgroundColor: colors.border,
   },

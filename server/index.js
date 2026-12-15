@@ -1191,6 +1191,8 @@ const runCommand = (task, what) =>
 
 if (process.argv[2] === "seed-examples") {
   runCommand(seedExamples, "Seeding");
+} else if (process.argv[2] === "seed-more") {
+  runCommand(seedMore, "Seeding");
 } else if (process.argv[2] === "reset-password") {
   runCommand(() => resetPassword(process.argv[3]), "Password reset");
 } else {
@@ -1380,6 +1382,28 @@ async function seedExamples() {
   }
   console.log(`Created account "${USERNAME}" (user id ${authorId}) with ${examples.length} published recipes.`);
   console.log(`Sign in as ${USERNAME} with password: ${password}`);
+}
+
+// `npm run seed-more` adds eight more published example recipes, with photos,
+// to the example_chef account (run `npm run seed-examples` first). Recipes
+// already there (matched by name) are skipped, so it's safe to run twice.
+async function seedMore() {
+  const chef = accountsSql.userByName.get("example_chef");
+  if (!chef) {
+    console.log('No "example_chef" account yet — run `npm run seed-examples` first.');
+    return;
+  }
+  const have = new Set(listStoredRecipes((r) => r.author_id === chef.id).map((r) => r.name));
+  const now = new Date().toISOString();
+  let added = 0;
+  for (const { image, ...recipe } of require("./seed-recipes")) {
+    if (have.has(recipe.name)) continue;
+    const id = saveRecipe({ id: null, ...recipe, authorId: chef.id, isPublic: true, createdAt: now, updatedAt: now });
+    const data = fs.readFileSync(path.join(__dirname, "seed-images", image));
+    recipesSql.setImage.run(id, crypto.randomBytes(18).toString("base64url"), "image/jpeg", data, now);
+    added++;
+  }
+  console.log(`Added ${added} example recipe(s) with photos (${have.size} already existed).`);
 }
 
 function startServer() {

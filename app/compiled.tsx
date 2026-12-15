@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { SegmentedControl } from "../components/ui/toggle-group";
 import { useMemo, useState } from "react";
 import {  ScrollView,
   StyleSheet,
@@ -344,40 +345,14 @@ export default function CompiledScreen() {
           </Text>
         )}
 
-        <View style={styles.meridiemRow}>
-          <Tap
-            style={[
-              styles.meridiemButton,
-              endTimeMeridiem === "AM" && styles.meridiemButtonActive,
-            ]}
-            onPress={() => setEndTimeMeridiem("AM")}
-          >
-            <Text
-              style={[
-                styles.meridiemButtonText,
-                endTimeMeridiem === "AM" && styles.meridiemButtonTextActive,
-              ]}
-            >
-              AM
-            </Text>
-          </Tap>
-          <Tap
-            style={[
-              styles.meridiemButton,
-              endTimeMeridiem === "PM" && styles.meridiemButtonActive,
-            ]}
-            onPress={() => setEndTimeMeridiem("PM")}
-          >
-            <Text
-              style={[
-                styles.meridiemButtonText,
-                endTimeMeridiem === "PM" && styles.meridiemButtonTextActive,
-              ]}
-            >
-              PM
-            </Text>
-          </Tap>
-        </View>
+        <SegmentedControl
+          value={endTimeMeridiem}
+          onValueChange={(v) => setEndTimeMeridiem(v as "AM" | "PM")}
+          options={[
+            { value: "AM", label: "AM" },
+            { value: "PM", label: "PM" },
+          ]}
+        />
 
         <View style={styles.keypad}>
           {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (

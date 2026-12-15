@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useNavigation } from "expo-router";
+import { Checkbox } from "../components/ui/checkbox";
 import { useEffect, useMemo, useState } from "react";
 import {
   ScrollView,
@@ -236,25 +237,23 @@ export default function PlanScreen() {
 
         <Text style={styles.sectionTitle}>Shopping List</Text>
         {plan.ingredients.map((ing, idx) => (
-          <Tap
-            key={idx}
-            style={styles.checklistRow}
-            onPress={() => toggleIngredientChecked(idx)}
-          >
-            <View
-              style={[styles.checkbox, ing.checked && styles.checkboxChecked]}
-            >
-              {ing.checked && <Text style={styles.checkmark}>✓</Text>}
-            </View>
-            <Text
-              style={[
-                styles.checklistText,
-                ing.checked && styles.checklistTextChecked,
-              ]}
-            >
-              {ing.name} — {formatAmounts(ing.amounts)}
-            </Text>
-          </Tap>
+          <View key={idx} style={styles.checklistRow}>
+            <Checkbox
+              checked={ing.checked}
+              onCheckedChange={() => toggleIngredientChecked(idx)}
+              label={ing.name}
+            />
+            <Tap style={{ flex: 1 }} onPress={() => toggleIngredientChecked(idx)}>
+              <Text
+                style={[
+                  styles.checklistText,
+                  ing.checked && styles.checklistTextChecked,
+                ]}
+              >
+                {ing.name} — {formatAmounts(ing.amounts)}
+              </Text>
+            </Tap>
+          </View>
         ))}
 
         <Text style={styles.sectionTitle}>Steps</Text>

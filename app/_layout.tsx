@@ -1,3 +1,4 @@
+import { PortalHost } from "@rn-primitives/portal";
 import { Stack, useRouter } from "expo-router";
 import { ActivityIndicator, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -93,6 +94,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AuthProvider>
         <AppStack />
+        <PortalHost />
       </AuthProvider>
     </SafeAreaProvider>
   );
